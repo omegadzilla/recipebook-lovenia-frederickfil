@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+	<title>Recipe Book</title>
+</head>
+<body>
+	<ul>
+	  {{ name }}
+	  {% for ingredient in ingredients %}
+	    <li>{{ ingredient.quantity }} of {{ ingredient.name }}</li>
+	  {% endfor %}
+	</ul>
+</body>
+</html>
