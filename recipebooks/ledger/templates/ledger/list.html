@@ -6,13 +6,7 @@
 <body>
 	<ul>
 	  {% for recipe in recipes %}
-	    <li> {{ recipe.name }}
-	      <ul> 
-		{% for ingredient in ingredients %}
-	          <li>{{ ingredient.quantity }} of {{ ingredient.name }}</li>
-	    	{% endfor %} 
-	      </ul> 
-	    </li>
+	    <li> {{ recipe.name }} </li>
 	  {% endfor %}
 	</ul>
 </body>

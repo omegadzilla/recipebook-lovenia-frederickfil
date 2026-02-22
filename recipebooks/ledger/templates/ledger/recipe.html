@@ -5,9 +5,9 @@
 </head>
 <body>
 	<ul>
-	  {{ name }}
-	  {% for ingredient in ingredients %}
-	    <li>{{ ingredient.quantity }} of {{ ingredient.name }}</li>
+	  {{ recipe.name }}
+	  {% for ingredient in recipe.ingredients.all %}
+	    <li>{{ ingredient.quantity }} of {{ ingredient.ingredient.name }}</li>
 	  {% endfor %}
 	</ul>
 </body>
