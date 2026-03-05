@@ -4,9 +4,26 @@
 	<title>Recipe Book</title>
 </head>
 <body>
+	<header>
+		{% if user.is_authenticated %}
+			<form method="POST" action="{% url 'logout' %}">
+				{% csrf_token %}
+				{{ form.as_p }}
+				<button type="submit">Logout</button>
+			</form>
+		{% else %}
+			<form method="POST" action="{% url 'login' %}">
+				{% csrf_token %}
+				{{ form.as_p }}
+				<button type="submit">Login</button>
+			</form>
+		{% endif %}
+		<h1>Recipe Book</h1>
+		<h2>Recipe List</h2>
+	</header>
 	<ul>
 	  {% for recipe in recipes %}
-	    <li> {{ recipe.name }} </li>
+	    <li> <a href="{{ recipe.get_absolute_url }}">{{ recipe.name }}</a></li>
 	  {% endfor %}
 	</ul>
 </body>
