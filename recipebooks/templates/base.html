@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>{% block title %}Recipebook Site{% endblock %}</title>
+</head>
+<body>
+    <header>
+        {% if user.is_authenticated %}
+		    <form method="POST" action="{% url 'logout' %}">
+			    {% csrf_token %}
+			    {{ form.as_p }}
+			    <button type="submit">Logout</button>
+			</form>
+		{% else %}
+			<form method="POST" action="{% url 'login' %}">
+				{% csrf_token %}
+				{{ form.as_p }}
+				<button type="submit">Login</button>
+			</form>
+		{% endif %}
+        <h1>Recipe Book</h1>
+        {% block heading %}{% endblock %}
+    </header>
+    {% block content %}{% endblock %}
+</body>

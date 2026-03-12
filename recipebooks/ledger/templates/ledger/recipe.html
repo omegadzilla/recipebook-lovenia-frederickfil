@@ -1,19 +1,9 @@
-<!DOCTYPE html>
-<html lang="en-US">
-<head>
-	<title>{{ recipe.name }}</title>
-</head>
-<body>
-	<header>
-		<form method="POST" action="{% url 'logout' %}">
-			{% csrf_token %}
-			{{ form.as_p }}
-			<button type="submit">Logout</button>
-		</form>
-		<h1>Recipe Book</h1>
-		<h2>{{ recipe.name }}</h2>
-	</header>
-
+{% extends 'base.html' %}
+{% block title %}{{ recipe.name }}{% endblock %}
+{% block heading %}
+	<h2>{{ recipe.name }}</h2>
+{% endblock %}
+{% block content %}
 	<ul>
 	  {{ recipe.name }} by {{ recipe.author.name }}
 	  {% for ingredient in recipe.ingredients.all %}
@@ -21,5 +11,4 @@
 	  {% endfor %}
 	</ul>
 	<a href="{% url 'ledger:recipelist' %}">Recipe List</a>
-</body>
-</html>
+{% endblock %}
