@@ -5,10 +5,10 @@
 	<h2>Recipe Submission</h2>
 {% endblock %}
 {% block content %}
-	<form method ="post">
+	<form method ="POST">
         {% csrf_token %}
-        {{recipeform}}
-        {{formset.management_form}}
+        {{ recipeform }}
+        {{ formset.management_form }}
         {% for formInstance in formset %}
             {{formInstance.as_p}}
         {% endfor %}

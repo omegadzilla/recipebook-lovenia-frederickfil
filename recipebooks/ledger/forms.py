@@ -14,3 +14,8 @@ RecipeIngredientFormSet = inlineformset_factory(
     extra=7,
     can_delete=False
 )
+
+class RecipeImageForm(forms.ModelForm):
+    class Meta:
+        model = RecipeImage
+        fields = ('recipe_Image', 'description',)

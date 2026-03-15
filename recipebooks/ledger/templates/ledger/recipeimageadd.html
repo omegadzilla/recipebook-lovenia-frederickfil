@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Recipe Image Submission{% endblock %}
+{% block heading %}
+	<h2>Recipe Image Submission</h2>
+{% endblock %}
+{% block content %}
+	<form method ="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ recipeimageform }}
+        <input type="submit" value="Submit">
+    </form>
+	<a href="{% url 'ledger:recipelist' %}">Recipe List</a>
+{% endblock %}

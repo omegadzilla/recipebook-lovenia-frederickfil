@@ -26,7 +26,7 @@ def recipeadd(request):
     formset = RecipeIngredientFormSet()
     if request.method == 'POST':
         form = RecipeForm(request.POST)
-        formset = RecipeIngredientFormSet(request.POST, request.FILES)
+        formset = RecipeIngredientFormSet(request.POST)
         if form.is_valid() and formset.is_valid():
             with transaction.atomic():
                 recipe = form.save(commit=False)
@@ -42,3 +42,19 @@ def recipeadd(request):
         'recipeform': form, 'formset': formset
     }
     return render(request, "ledger/recipeadd.html", ctx)
+
+@login_required
+def recipeaddimage(request, id):
+    form = RecipeImageForm()
+    if request.method == 'POST':
+        form = RecipeImageForm(request.POST, request.FILES)
+        if form.is_valid():
+            recipeImage = form.save(commit=False)
+            recipeOfImage = Recipe.objects.get(pk=id)
+            recipeImage.recipe = recipeOfImage
+            recipeImage.save()
+            return redirect('ledger:recipe_detail', id=recipeImage.recipe.pk)
+    ctx = {
+        'recipeimageform': form
+    }
+    return render(request, "ledger/recipeimageadd.html", ctx)

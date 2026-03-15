@@ -16,5 +16,7 @@
 		{% endif %}
 	  {% endfor %}
 	</ul>
+	<a href="{% url 'ledger:recipeaddimage' id=recipe.pk %}">Add an Image</a>
+	<br>
 	<a href="{% url 'ledger:recipelist' %}">Recipe List</a>
 {% endblock %}
