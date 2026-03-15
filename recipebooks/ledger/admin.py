@@ -13,23 +13,23 @@ class ProfileInLine(admin.StackedInline):
 class UserAdmin(auth.admin.UserAdmin):
     inlines = [ProfileInLine,]
 
+class RecipeIngredientInLine(admin.TabularInline):
+    model = RecipeIngredient
+    can_delete = True
+
 class RecipeImageInLine(admin.TabularInline):
     model = RecipeImage
     can_delete = True
 
 class RecipeAdmin(admin.ModelAdmin):
     model = Recipe
-    inlines = [RecipeImageInLine,]
+    inlines = [RecipeIngredientInLine,RecipeImageInLine,]
 
 class IngredientAdmin(admin.ModelAdmin):
     model = Ingredient
-
-class RecipeIngredientAdmin(admin.ModelAdmin):
-    model = RecipeIngredient
 
 admin.site.unregister(User)
 admin.site.register(User, UserAdmin)
 admin.site.register(Recipe, RecipeAdmin)
 admin.site.register(Ingredient, IngredientAdmin)
-admin.site.register(RecipeIngredient, RecipeIngredientAdmin)
 

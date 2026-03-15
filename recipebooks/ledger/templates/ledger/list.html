@@ -10,4 +10,5 @@
 	    <li> <a href="{{ recipe.get_absolute_url }}">{{ recipe.name }}</a></li>
 	  {% endfor %}
 	</ul>
+	<a href="{% url 'ledger:recipeadd' %}">Submit a Recipe</a>
 {% endblock %}

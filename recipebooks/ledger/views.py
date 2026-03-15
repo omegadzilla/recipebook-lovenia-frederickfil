@@ -1,6 +1,8 @@
-from django.shortcuts import render
+from django.shortcuts import render, redirect
 from django.http import HttpResponse
-from .models import Recipe, Ingredient, RecipeIngredient
+from django.db import transaction
+from .models import Recipe
+from .forms import RecipeForm, RecipeIngredientFormSet, RecipeImageForm
 from django.contrib.auth.decorators import login_required
 
 # Create your views here.
@@ -17,3 +19,26 @@ def recipe(request, id):
         'recipe': Recipe.objects.get(pk=id)
     }
     return render(request, "ledger/recipe.html", ctx)
+
+@login_required
+def recipeadd(request):
+    form = RecipeForm()
+    formset = RecipeIngredientFormSet()
+    if request.method == 'POST':
+        form = RecipeForm(request.POST)
+        formset = RecipeIngredientFormSet(request.POST, request.FILES)
+        if form.is_valid() and formset.is_valid():
+            with transaction.atomic():
+                recipe = form.save(commit=False)
+                currentUser = request.user
+                recipe.author = currentUser.profile
+                recipe.save()
+
+                formset.instance = recipe
+                formset.save()
+
+            return redirect('ledger:recipe_detail', id=recipe.pk)
+    ctx = {
+        'recipeform': form, 'formset': formset
+    }
+    return render(request, "ledger/recipeadd.html", ctx)
